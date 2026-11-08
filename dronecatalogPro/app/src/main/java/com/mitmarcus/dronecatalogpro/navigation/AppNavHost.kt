@@ -1,7 +1,6 @@
 package com.mitmarcus.dronecatalogpro.navigation
 
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
@@ -27,15 +26,10 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     // Skip the sign-in screen when Firebase still has a signed-in user
     val startDestination: Any = remember { if (AuthRepository.currentUser != null) Home else SignIn }
 
-    // New screens slide in from the right, and the old one moves a bit to the left behind it.
-    // Going back does the reverse. The back swipe gesture plays the same animation.
     NavHost(
         navController = navController,
         startDestination = startDestination,
-        enterTransition = { slideIntoContainer(SlideDirection.Start, tween(300)) },
-        exitTransition = { slideOutOfContainer(SlideDirection.Start, tween(300), targetOffset = { it / 4 }) },
-        popEnterTransition = { slideIntoContainer(SlideDirection.End, tween(300), initialOffset = { it / 4 }) },
-        popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(300)) }
+        predictivePopExitTransition = { slideOutOfContainer(SlideDirection.End) }
     ) {
 
         composable<SignIn> {
