@@ -9,19 +9,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,11 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mitmarcus.dronecatalogpro.data.DroneBuild
 import com.mitmarcus.dronecatalogpro.data.Part
 import com.mitmarcus.dronecatalogpro.ui.builds.BuildsViewModel
 import com.mitmarcus.dronecatalogpro.ui.components.BackTopBar
@@ -151,44 +145,4 @@ fun PartDetailScreen(
             onDismiss = { showNewBuild = false }
         )
     }
-}
-
-@Composable
-private fun BuildPickerDialog(
-    builds: List<DroneBuild>,
-    onPick: (DroneBuild) -> Unit,
-    onNewBuild: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Add to which build?") },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                if (builds.isEmpty()) Text("You have no builds yet.")
-                builds.forEach { build ->
-                    ListItem(
-                        headlineContent = { Text(build.name) },
-                        supportingContent = { Text("${build.partCount} parts, €${build.totalPrice}") },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        trailingContent = {
-                            TextButton(onClick = { onPick(build) }) { Text("Add") }
-                        }
-                    )
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onNewBuild) { Text("New build") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
-    )
-}
-
-@Composable
-fun SpecRow(label: String, value: String) {
-    ListItem(
-        overlineContent = { Text(label) },
-        headlineContent = { Text(value) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-    )
 }
