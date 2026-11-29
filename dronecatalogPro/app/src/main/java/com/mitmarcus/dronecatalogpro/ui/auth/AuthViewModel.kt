@@ -1,5 +1,6 @@
 package com.mitmarcus.dronecatalogpro.ui.auth
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -44,7 +45,9 @@ class AuthViewModel : ViewModel() {
             } catch (e: TimeoutCancellationException) {
                 error = "No answer from the server. Check your connection and try again"
             } catch (e: FirebaseException) {
-                error = e.message ?: "Something went wrong"
+                // Full error in Logcat, short message on screen
+                Log.w("AuthViewModel", "Authentication failed", e)
+                error = authErrorMessage(e)
             } finally {
                 loading = false
             }
